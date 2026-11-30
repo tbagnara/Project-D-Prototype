@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         UpdateSanity();
+        CheckSanity();
     }
     void UpdateSanity()
     {
