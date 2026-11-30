@@ -74,7 +74,6 @@ public class PlayerController : MonoBehaviour
         verticalVelocity += gravity * Time.deltaTime;
         move.y = verticalVelocity;
         controller.Move(move * Time.deltaTime);
-        Debug.Log($"X: {moveX}, Z: {moveZ}");
     }
     
 }

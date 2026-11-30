@@ -1,18 +1,24 @@
 using UnityEngine;
 using System;
+using UnityEngine.UIElements;
 public class PlayerInventory : MonoBehaviour
 {
     [SerializeField] private Light flashlight1;
     [SerializeField] private GameObject rock;
     [SerializeField] private Transform playerCamera;
     public event Action OnFail;
+    public event Action<int> SlotChanged;
+    public event Action<int> StoneThrown;
+    public event Action<float> LanternFuseChanged;
     private int slot = 1;
     private int numberOfStones = 10;
     public float batteryLife = 100;
 
     void Start()
     {
-        
+        SlotChanged?.Invoke(slot);
+        StoneThrown?.Invoke(numberOfStones);
+        LanternFuseChanged?.Invoke(batteryLife);
     }
 
     
@@ -28,11 +34,14 @@ public class PlayerInventory : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             slot = 1;
+            SlotChanged?.Invoke(slot);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             slot = 2;
+            SlotChanged?.Invoke(slot);
         }
+        
     }
 
     void UseItem()
@@ -48,6 +57,7 @@ public class PlayerInventory : MonoBehaviour
                     if (numberOfStones > 0)
                     {
                         ThrowStone();
+                        StoneThrown?.Invoke(numberOfStones);
                     }
                     break;
             }
@@ -86,12 +96,32 @@ public class PlayerInventory : MonoBehaviour
         if (flashlight1.isActiveAndEnabled) 
         {
             batteryLife -= Time.deltaTime;
+            LanternFuseChanged?.Invoke(batteryLife);
         }
         if (batteryLife <= 0)
         {
             flashlight1.enabled = false;
             OnFail?.Invoke();
         }
+    }
+
+    public bool flashLightOn()
+    {
+        return flashlight1.isActiveAndEnabled;
+    }
+
+    public int getSlot()
+    {
+        return slot;
+    }
+
+    public int getNumberOfStones()
+    {
+        return numberOfStones;
+    }
+    public float getLanternAmount()
+    {
+        return batteryLife;
     }
 
 }
