@@ -68,12 +68,17 @@ public class PlayerInventory : MonoBehaviour
     void OnOffFlashlight()
     {
         if (batteryLife <= 0) return;
+        if (!flashlight1.isActiveAndEnabled)
+        {
+            AudioManager.Instance.PlayerSoundEffect(AudioManager.Instance.lightLantern);
+        }
         flashlight1.enabled = !flashlight1.isActiveAndEnabled;
     }
 
     void ThrowStone()
     {
         if (numberOfStones <= 0) return;
+        AudioManager.Instance.PlayerSoundEffect(AudioManager.Instance.stoneThrown);
         numberOfStones--;
 
         Vector3 currentPosition = playerCamera.position;

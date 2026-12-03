@@ -2746,9 +2746,9 @@ MonoBehaviour:
   m_HandleRect: {fileID: 401009657}
   m_Direction: 0
   m_MinValue: 0.0001
-  m_MaxValue: 1
+  m_MaxValue: 0.09015712
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0.09015712
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -3141,6 +3141,11 @@ MonoBehaviour:
           m_StringArgument: SFX
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!82 &1766865193 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 4801066879859950784, guid: 55718c54b72c2824ca19207560624275, type: 3}
+  m_PrefabInstance: {fileID: 6395612900131423225}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1853531675
 GameObject:
   m_ObjectHideFlags: 0
@@ -4076,6 +4081,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3249066745515930958, guid: 55718c54b72c2824ca19207560624275, type: 3}
+      propertyPath: playerSfxSource
+      value: 
+      objectReference: {fileID: 1766865193}
+    - target: {fileID: 3249066745515930958, guid: 55718c54b72c2824ca19207560624275, type: 3}
+      propertyPath: ambientSfxSource
+      value: 
+      objectReference: {fileID: 1766865193}
     - target: {fileID: 4801066879859950784, guid: 55718c54b72c2824ca19207560624275, type: 3}
       propertyPath: OutputAudioMixerGroup
       value: 

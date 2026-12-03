@@ -46,14 +46,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSource: {fileID: 4801066879859950784}
-  sfxSource: {fileID: 6366692443357043032, guid: 288262de997c37c4baa8f43ac1cc2667, type: 3}
-  menuMusic: {fileID: 0}
-  gameMusic: {fileID: 0}
-  grassWalk: {fileID: 0}
-  lightLantern: {fileID: 0}
-  wolfHowl: {fileID: 0}
-  twigBreak: {fileID: 0}
-  grassRustling: {fileID: 0}
+  playerSfxSource: {fileID: 0}
+  ambientSfxSource: {fileID: 0}
+  menuMusic: {fileID: 8300000, guid: 84b8084d943b5f44a81feba657cd3c2c, type: 3}
+  gameMusic: {fileID: 8300000, guid: 926128de77df6584d9b8e95af97a4271, type: 3}
+  grassWalk: {fileID: 8300000, guid: 4633380bdfdbe59439dc3c7f94b64601, type: 3}
+  lightLantern: {fileID: 8300000, guid: a2ba9b37f3b11a74485a8d0216103167, type: 3}
+  stoneThrown: {fileID: 8300000, guid: bc12afab53424a24a9986f0cdc3ecc35, type: 3}
+  wolfHowl: {fileID: 8300000, guid: 5b13f96779482164eb4b6813cb3b63cc, type: 3}
+  twigBreak: {fileID: 8300000, guid: 03eeec7ba225c6e45806dc4683ca5023, type: 3}
+  grassRustling: {fileID: 8300000, guid: 1e17e354719d5934588f7498eda3d201, type: 3}
 --- !u!82 &4801066879859950784
 AudioSource:
   m_ObjectHideFlags: 0

@@ -68,7 +68,7 @@ public class UIManager : MonoBehaviour
     }
     void UpdateLanternFuse(float val)   // Updates lantern fuse size text: listens for changes in PlayerInventory
     {
-        batteryLifeText.text = Mathf.Ceil(val/10) + "%";
+        batteryLifeText.text = Mathf.Ceil(val) + "%";
     }
 
 }

@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     public float gravity = -9.81f;
     
     private float verticalRotation = 0f;
+    private float lastTimeWalkSound;
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -72,10 +73,25 @@ public class PlayerController : MonoBehaviour
             verticalVelocity = -1f;
         }
         
+        if (moveX != 0 || moveZ != 0)
+        {
+            WalkSound();
+        }
+
         Vector3 move = (transform.right * moveX + transform.forward * moveZ).normalized * speed;
         verticalVelocity += gravity * Time.deltaTime;
         move.y = verticalVelocity;
         controller.Move(move * Time.deltaTime);
+    }
+
+    void WalkSound()
+    {
+        if (lastTimeWalkSound == 0 || Time.time > lastTimeWalkSound + 0.5f)
+        {
+            lastTimeWalkSound = Time.time;
+            AudioManager.Instance.PlayerSoundEffect(AudioManager.Instance.grassWalk);            
+        }
+
     }
     
 }

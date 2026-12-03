@@ -13,17 +13,18 @@ public class GameManager : MonoBehaviour
     public event Action<float> SanityChanged;
     private float sanityLevel = 100;
     private bool inLitArea = false;
+    private float timeSinceAmbientSound;
     void Start()
     {
+        AudioManager.Instance.PlayMusic(AudioManager.Instance.gameMusic, 0.25f);
         Time.timeScale = 1;
     }
-
-
     void Update()
     {
         UpdateSanity();
         CheckSanity();
         TogglePauseMenu();
+        RunAmbientSound();
     }
     void UpdateSanity()
     {
@@ -124,5 +125,21 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(time);
         SceneManager.LoadScene("MainMenu");
+    }
+
+    void RunAmbientSound()
+    {
+        if (Time.time > timeSinceAmbientSound + 15)
+        {
+            if (UnityEngine.Random.value <= 0.333f)
+            {
+                timeSinceAmbientSound = Time.time;
+                AudioManager.Instance.TriggerAmbientSoundEffect();
+            }
+            else
+            {
+                timeSinceAmbientSound += 5;
+            }
+        }
     }
 }

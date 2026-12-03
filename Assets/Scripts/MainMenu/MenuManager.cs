@@ -12,6 +12,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject creditsMenu;
     void Start()
     {
+        AudioManager.Instance.PlayMusic(AudioManager.Instance.menuMusic, 0.33f);
         HideMenus();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
