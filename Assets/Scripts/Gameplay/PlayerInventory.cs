@@ -24,6 +24,7 @@ public class PlayerInventory : MonoBehaviour
     
     void Update()
     {
+        if (Time.timeScale == 0) return;
         ChangeSlot();
         UseItem();
         BatteryDrain();

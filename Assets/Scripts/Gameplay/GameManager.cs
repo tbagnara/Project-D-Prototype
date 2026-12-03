@@ -2,25 +2,20 @@ using System.Collections;
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private PlayerInventory playerInventory;
+    [SerializeField] private GameObject pauseMenu;
+    [SerializeField] private TextMeshProUGUI pauseText;
     public event Action<float> SanityChanged;
     private float sanityLevel = 100;
     private bool inLitArea = false;
-    void OnEnable()
-    {
-        playerInventory.OnFail += Lose;
-    }
-    void OnDisable()
-    {
-        playerInventory.OnFail -= Lose;
-    }
     void Start()
     {
-        
+        Time.timeScale = 1;
     }
 
 
@@ -28,6 +23,7 @@ public class GameManager : MonoBehaviour
     {
         UpdateSanity();
         CheckSanity();
+        TogglePauseMenu();
     }
     void UpdateSanity()
     {
@@ -52,7 +48,8 @@ public class GameManager : MonoBehaviour
     {
         if (sanityLevel <= 0)
         {
-            Lose();
+            OpenMenu("Lose");
+            StartCoroutine(WaitAndLoad(3f) );
         }
     }
     public float getSanityLevel()
@@ -66,7 +63,8 @@ public class GameManager : MonoBehaviour
         switch (tag)
         {
             case "Goal": 
-                Win();
+                OpenMenu("Win");
+                StartCoroutine(WaitAndLoad(3f) );
                 break;
             case "LitArea":
                 inLitArea = true;
@@ -86,13 +84,45 @@ public class GameManager : MonoBehaviour
         
     }
 
-    void Win()
+    void TogglePauseMenu()
     {
-        SceneManager.LoadScene("MainMenu");
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (pauseMenu.activeSelf)
+            {
+                if (pauseText.text == "- - - Pause - - -")
+                {
+                    Time.timeScale = 1;
+                    pauseMenu.SetActive(false);   
+                }
+            }
+            else
+            {
+                OpenMenu("Pause");                    
+            }
+        }
+        
     }
-
-    void Lose()
+    void OpenMenu(string menu)
     {
+        Time.timeScale = 0;
+        pauseMenu.SetActive(true);
+        switch (menu)
+        {
+            case "Pause": 
+                pauseText.text = "- - - Pause - - -";
+                break;
+            case "Lose":
+                pauseText.text = "- - You Lost - -";
+                break;
+            case "Win":
+                pauseText.text = "- You Escaped! -";
+                break;
+        }
+    }
+    IEnumerator WaitAndLoad(float time)
+    {
+        yield return new WaitForSecondsRealtime(time);
         SceneManager.LoadScene("MainMenu");
     }
 }

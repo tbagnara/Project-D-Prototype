@@ -29,6 +29,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleLooking()
     {
+        if (Time.timeScale == 0) return;
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
@@ -44,6 +45,7 @@ public class PlayerController : MonoBehaviour
 
     void HandleMoving()
     {
+        if (Time.timeScale == 0) return;
         float inputX = Input.GetAxis("Horizontal");
         float moveX = 0;
         if (inputX < 0)

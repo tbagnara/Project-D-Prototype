@@ -45,7 +45,6 @@ public class UIManager : MonoBehaviour
             if (img != null)
             {
                 img.color = unSelectedColor;
-                Debug.Log($"Changed color of {img.name} to {unSelectedColor}");
             }
         }
         string targetName = slot switch
@@ -60,7 +59,6 @@ public class UIManager : MonoBehaviour
         if (selectedImage != null)
         {
             selectedImage.color = selectedColor;
-            Debug.Log($"Changed color of {selectedImage.name} to {selectedColor}");
         }
     }
 
