@@ -101,7 +101,7 @@ public class PlayerInventory : MonoBehaviour
         }
         if (flashlight1.isActiveAndEnabled) 
         {
-            batteryLife -= Time.deltaTime;
+            batteryLife -= Time.deltaTime/4;
             LanternFuseChanged?.Invoke(batteryLife);
         }
         if (batteryLife <= 0)
