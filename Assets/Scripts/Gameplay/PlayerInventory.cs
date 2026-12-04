@@ -11,7 +11,7 @@ public class PlayerInventory : MonoBehaviour
     public event Action<int> StoneThrown;
     public event Action<float> LanternFuseChanged;
     private int slot = 1;
-    private int numberOfStones = 10;
+    private int numberOfStones = 20;
     public float batteryLife = 1000;
 
     void Start()
