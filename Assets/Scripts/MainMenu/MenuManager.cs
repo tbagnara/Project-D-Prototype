@@ -4,15 +4,18 @@ using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour
 {
+    [Header("Buttons")]
     [SerializeField] private Button openOptionsButton;
     [SerializeField] private Button closeOptionsButton;    
     [SerializeField] private Button openCreditsButton;
     [SerializeField] private Button closeCreditsButton;
+
+    [Header("Menu Panels")]
     [SerializeField] private GameObject optionsMenu;
     [SerializeField] private GameObject creditsMenu;
     void Start()
     {
-        AudioManager.Instance.PlayMusic(AudioManager.Instance.menuMusic, 0.33f);
+        AudioManager.Instance.PlayMusic(AudioManager.Instance.menuMusic, 0.33f); 
         HideMenus();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -23,7 +26,7 @@ public class MenuManager : MonoBehaviour
     }
     public void OpenMenu(string menuName)
     {
-        switch (menuName) 
+        switch (menuName) // Hides all menus then opens the menu selected
         {
             case "Options":
                 if (!optionsMenu.activeInHierarchy)
@@ -48,10 +51,6 @@ public class MenuManager : MonoBehaviour
                 }
                 break;    
         }
-    }
-    public void CloseMenu()
-    {
-        HideMenus();
     }
 
     void HideMenus()

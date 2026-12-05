@@ -1,8 +1,11 @@
 using UnityEngine;
 using System;
 using UnityEngine.UIElements;
+using Unity.VisualScripting;
 public class PlayerInventory : MonoBehaviour
 {
+
+    [Header("References")]
     [SerializeField] private Light flashlight1;
     [SerializeField] private GameObject rock;
     [SerializeField] private Transform playerCamera;
@@ -10,6 +13,8 @@ public class PlayerInventory : MonoBehaviour
     public event Action<int> SlotChanged;
     public event Action<int> StoneThrown;
     public event Action<float> LanternFuseChanged;
+
+    [Header("Inventory Values")]
     private int slot = 1;
     private int numberOfStones = 20;
     public float batteryLife = 1000;
@@ -51,7 +56,7 @@ public class PlayerInventory : MonoBehaviour
         {
             switch ( slot ) 
             {
-                case 1: 
+                case 1: // Flashlight
                     OnOffFlashlight();
                     break;
                 case 2: // Stones

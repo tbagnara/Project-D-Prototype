@@ -7,12 +7,19 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private GameManager gameManager;
+
+    [Header("UI Elements")]
     [SerializeField] private TextMeshProUGUI batteryLifeText;
     [SerializeField] private TextMeshProUGUI numberOfStonesText;
     [SerializeField] private Slider sanitySlider;
+
+    [Header("List of inventory slots")]
     [SerializeField] private List<Image> icons;
+    
+    [Header("Colors")]
     private Color selectedColor = new Color32(255,255,255,100);
     private Color unSelectedColor = new Color32(160,160,160,100);
 
@@ -30,15 +37,11 @@ public class UIManager : MonoBehaviour
         playerInventory.StoneThrown -= UpdateStonesAmount;
         playerInventory.LanternFuseChanged -= UpdateLanternFuse;
     }
-    void Start()
-    {
-        
-    }
     void UpdateSanitySlider(float value)    // Updates sanity slider value: listens for sanity values changed in GameManager
     {
         sanitySlider.value = value;
     }
-    void UpdateSlotUI(int slot) // Updates slot color: listens for slot changes in PlayerInventory
+    void UpdateSlotUI(int slot) // Updates slot color: called when slot changes in PlayerInventory
     {
         foreach (Image img in icons)
         {

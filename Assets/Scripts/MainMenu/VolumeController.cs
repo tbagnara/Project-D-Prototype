@@ -10,11 +10,11 @@ public class VolumeController : MonoBehaviour
     public Slider MusicSlider;
     public Slider SfxSlider;
 
-    void Start()    // Sets slider values to match the values already assigned
+    void Start()    // Sets slider values to match the values already assigned // Adjusts for logarithmic scale
     {
         if (audioMixer.GetFloat("MusicVolume", out float dB))
         {
-            MusicSlider.value = Mathf.Pow(10f, dB / 20f);
+            MusicSlider.value = Mathf.Pow(10f, dB / 20f); 
         }
         if (audioMixer.GetFloat("SFXVolume", out float dB2))
         {
@@ -22,7 +22,7 @@ public class VolumeController : MonoBehaviour
         }
     }
 
-    public void OnSliderChange(string slider)   // Changes msuic value based on slider position
+    public void OnSliderChange(string slider)   // Changes msuic value based on slider position // Adjusts for logarithmic scale
     {
         if (slider.Equals("Music"))
         {

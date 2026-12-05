@@ -4,17 +4,23 @@ using UnityEngine;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
+
+    [SerializeField] private GameManager gameManager;
+    
     [Header("Sources")]
     public AudioSource musicSource;
     public AudioSource playerSfxSource;
     public AudioSource ambientSfxSource;
+
     [Header("Music")]
     public AudioClip menuMusic;
     public AudioClip gameMusic;
+    
     [Header("Player SFX")]
     public AudioClip grassWalk;
     public AudioClip lightLantern;
     public AudioClip stoneThrown;
+    
     [Header("Ambient SFX")]
     public AudioClip wolfHowl;
     public AudioClip twigBreak;
@@ -35,7 +41,6 @@ public class AudioManager : MonoBehaviour
         set { ambientSfxSource.volume = Mathf.Clamp01(value); }
     }
 
-
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -44,7 +49,17 @@ public class AudioManager : MonoBehaviour
             return;
         }
         Instance = this;
-        //DontDestroyOnLoad(gameObject);
+    }
+
+    void OnEnable()
+    {
+        if (gameManager == null) return;
+        gameManager.pauseGame += PauseAndPlayMusic;
+    }
+    void OnDisable()
+    {
+        if (gameManager == null) return;
+        gameManager.pauseGame -= PauseAndPlayMusic;
     }
 
     void Start()    
@@ -53,14 +68,15 @@ public class AudioManager : MonoBehaviour
         PlayerSfxVolume = 0.15f;
         AmbientSfxVolume = 0.25f;
     }
-    void Update()
+
+    void PauseAndPlayMusic() // Pauses and plays the music when paused and unpaused
     {
         musicSource.pitch = Time.timeScale;
         ambientSfxSource.pitch = Time.timeScale;
         playerSfxSource.pitch = Time.timeScale;
     }
 
-    public void PlayMusic(AudioClip clip, float volume) // Stops whatever is being played and plays something a new music clip on repeat
+    public void PlayMusic(AudioClip clip, float volume) // Sets the music volume, stops whatever is being played and plays something a new music clip on repeat
     {
         MusicVolume = volume;
         musicSource.Stop();
@@ -68,7 +84,7 @@ public class AudioManager : MonoBehaviour
         musicSource.loop = true;
         musicSource.Play();
     }
-    public void PlayerSoundEffect(AudioClip clip)
+    public void PlayerSoundEffect(AudioClip clip) 
     {
         playerSfxSource.PlayOneShot(clip);
     }

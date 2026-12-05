@@ -10,7 +10,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float speed = 3;
     private CharacterController controller;
     private float verticalVelocity;
-
     private float maxLookAngle = 85f;
     public float gravity = -9.81f;
     
@@ -18,8 +17,10 @@ public class PlayerController : MonoBehaviour
     private float lastTimeWalkSound;
     void Start()
     {
+        // Makes cursor invisible and locked to screen, needed for a 3D game
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
         controller = GetComponent<CharacterController>();
     }
     void Update()
@@ -47,6 +48,8 @@ public class PlayerController : MonoBehaviour
     void HandleMoving()
     {
         if (Time.timeScale == 0) return;
+
+        // No smooth movement; either 0, -1 or 1
         float inputX = Input.GetAxis("Horizontal");
         float moveX = 0;
         if (inputX < 0)
@@ -68,12 +71,15 @@ public class PlayerController : MonoBehaviour
         {
             moveZ = 1;
         }
-        if (controller.isGrounded && verticalVelocity < 0)
+
+        // Resets vertical velocity when grounded
+        if (controller.isGrounded && verticalVelocity < 0) 
         {
             verticalVelocity = -1f;
         }
         
-        if (moveX != 0 || moveZ != 0)
+        // If moving, check for walk sound
+        if (moveX != 0 || moveZ != 0) 
         {
             WalkSound();
         }
@@ -86,7 +92,7 @@ public class PlayerController : MonoBehaviour
 
     void WalkSound()
     {
-        if (lastTimeWalkSound == 0 || Time.time > lastTimeWalkSound + 0.5f)
+        if (lastTimeWalkSound == 0 || Time.time > lastTimeWalkSound + 0.5f) // Ensures the waling sfx isnt played rapidly. It only plays every 0.5 seconds
         {
             lastTimeWalkSound = Time.time;
             AudioManager.Instance.PlayerSoundEffect(AudioManager.Instance.grassWalk);            

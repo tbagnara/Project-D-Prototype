@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private TextMeshProUGUI pauseText;
     public event Action<float> SanityChanged;
+    public event Action pauseGame;
     private float sanityLevel = 100;
     private bool inLitArea = false;
     private float timeSinceAmbientSound;
@@ -89,15 +90,16 @@ public class GameManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (pauseMenu.activeSelf)
+            if (pauseMenu.activeSelf) // If already pause
             {
                 if (pauseText.text == "- - - Pause - - -")
                 {
                     Time.timeScale = 1;
                     pauseMenu.SetActive(false);   
+                    pauseGame?.Invoke();
                 }
             }
-            else
+            else    // Not paused
             {
                 OpenMenu("Pause");                    
             }
@@ -107,6 +109,7 @@ public class GameManager : MonoBehaviour
     void OpenMenu(string menu)
     {
         Time.timeScale = 0;
+        pauseGame?.Invoke();
         pauseMenu.SetActive(true);
         switch (menu)
         {
