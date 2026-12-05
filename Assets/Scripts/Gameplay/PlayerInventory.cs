@@ -6,24 +6,28 @@ public class PlayerInventory : MonoBehaviour
 {
 
     [Header("References")]
-    [SerializeField] private Light flashlight1;
+    [SerializeField] private Light lantern;
     [SerializeField] private GameObject rock;
     [SerializeField] private Transform playerCamera;
     public event Action OnFail;
     public event Action<int> SlotChanged;
     public event Action<int> StoneThrown;
-    public event Action<float> LanternFuseChanged;
+    public event Action<float, float> LanternFuseChanged;
 
     [Header("Inventory Values")]
     private int slot = 1;
     private int numberOfStones = 20;
-    public float batteryLife = 1000;
+    private float lanternLifeAmount = 1000;
+    public float lanternLife;
+    
+
 
     void Start()
     {
+        lanternLife = lanternLifeAmount;
         SlotChanged?.Invoke(slot);
         StoneThrown?.Invoke(numberOfStones);
-        LanternFuseChanged?.Invoke(batteryLife);
+        LanternFuseChanged?.Invoke(lanternLife, lanternLifeAmount);
     }
 
     
@@ -57,7 +61,7 @@ public class PlayerInventory : MonoBehaviour
             switch ( slot ) 
             {
                 case 1: // Flashlight
-                    OnOffFlashlight();
+                    OnOffLantern();
                     break;
                 case 2: // Stones
                     if (numberOfStones > 0)
@@ -70,14 +74,14 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    void OnOffFlashlight()
+    void OnOffLantern()
     {
-        if (batteryLife <= 0) return;
-        if (!flashlight1.isActiveAndEnabled)
+        if (lanternLife <= 0) return;
+        if (!lantern.isActiveAndEnabled)
         {
             AudioManager.Instance.PlayerSoundEffect(AudioManager.Instance.lightLantern);
         }
-        flashlight1.enabled = !flashlight1.isActiveAndEnabled;
+        lantern.enabled = !lantern.isActiveAndEnabled;
     }
 
     void ThrowStone()
@@ -99,26 +103,26 @@ public class PlayerInventory : MonoBehaviour
 
     void BatteryDrain()
     {
-        if (batteryLife < 0)
+        if (lanternLife < 0)
         {
-            batteryLife = 0;
+            lanternLife = 0;
             return;
         }
-        if (flashlight1.isActiveAndEnabled) 
+        if (lantern.isActiveAndEnabled) 
         {
-            batteryLife -= Time.deltaTime/4;
-            LanternFuseChanged?.Invoke(batteryLife);
+            lanternLife -= Time.deltaTime;
+            LanternFuseChanged?.Invoke(lanternLife, lanternLifeAmount);
         }
-        if (batteryLife <= 0)
+        if (lanternLife <= 0)
         {
-            flashlight1.enabled = false;
+            lantern.enabled = false;
             OnFail?.Invoke();
         }
     }
 
-    public bool flashLightOn()
+    public bool lanternLightOn()
     {
-        return flashlight1.isActiveAndEnabled;
+        return lantern.isActiveAndEnabled;
     }
 
     public int getSlot()
@@ -132,7 +136,7 @@ public class PlayerInventory : MonoBehaviour
     }
     public float getLanternAmount()
     {
-        return batteryLife;
+        return lanternLife;
     }
 
 }

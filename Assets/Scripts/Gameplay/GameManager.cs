@@ -29,7 +29,7 @@ public class GameManager : MonoBehaviour
     }
     void UpdateSanity()
     {
-        if (playerInventory.flashLightOn() || inLitArea)
+        if (playerInventory.lanternLightOn() || inLitArea)
         {
             if (sanityLevel < 100)
             {

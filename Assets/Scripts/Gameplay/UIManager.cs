@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -12,7 +13,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameManager gameManager;
 
     [Header("UI Elements")]
-    [SerializeField] private TextMeshProUGUI batteryLifeText;
+    [SerializeField] private TextMeshProUGUI lanternLifeText;
     [SerializeField] private TextMeshProUGUI numberOfStonesText;
     [SerializeField] private Slider sanitySlider;
 
@@ -69,9 +70,9 @@ public class UIManager : MonoBehaviour
     {
         numberOfStonesText.text = "x" + stones;
     }
-    void UpdateLanternFuse(float val)   // Updates lantern fuse size text: listens for changes in PlayerInventory
+    void UpdateLanternFuse(float remaining, float fullAmount)   // Updates lantern fuse size text: listens for changes in PlayerInventory
     {
-        batteryLifeText.text = Mathf.Ceil(val) + "%";
+        lanternLifeText.text = Mathf.Ceil(remaining / fullAmount * 100) + "%";
     }
 
 }
